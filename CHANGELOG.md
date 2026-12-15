@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.1.0](https://github.com/HaydenGuo/GameWikiSoleTemplate/compare/v2.0.15...v2.1.0) - 2026-12-15
+
+- **Breaking (Deployment target)**: Remove Vercel CLI dependency (`vercel`), `dev:vercel`, `.vercel` ignores, and legacy `api/*.ts` Vercel Functions; migrate all same-origin endpoints (`article-view`, `popular`, `game-deals`) to Cloudflare Pages Functions under `functions/api/*.ts`.
+- Add `wrangler.jsonc`, `pnpm dev:cf`, and `.github/workflows/deploy-cloudflare.yml` for native Cloudflare Pages deployment (with graceful skip when Cloudflare secrets are unconfigured).
+- Update CI workflows, e2e tests, unit tests, `src/config/landing.ts`, and deployment docs (`docs/deployment.md`, `README.md`, `AGENTS.md`) from Vercel to Cloudflare Pages.
+
+彻底移除 Vercel 依赖（`vercel`）、`dev:vercel` 与旧 `api/*.ts` 目录，将同源接口（`article-view`、`popular`、`game-deals`）全面迁移至 Cloudflare Pages Functions（`functions/api/*.ts`）；新增 `wrangler.jsonc`、`pnpm dev:cf` 与 `.github/workflows/deploy-cloudflare.yml`（未配置密钥时自动优雅跳过），并同步更新 CI、单测、E2E、Landing 展示文案及部署文档至 Cloudflare Pages。
+
 ## [2.0.15](https://github.com/HaydenGuo/GameWikiSoleTemplate/compare/v2.0.14...v2.0.15) - 2026-12-15
 
 - Port the horizontal feature-card layout (`1fr / 1.4fr` image + numbered steps showcase with `rounded-2xl` surface) into `ExploreModules.astro` (`home-explore-card--single` / `layout: "feature"`), polish `StepByStep.astro` numbered pill sizing, and update demo `home.explore` copy in `src/locales/en.json`.
