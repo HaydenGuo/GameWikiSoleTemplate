@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.0.10](https://github.com/HaydenGuo/GameWikiSoleTemplate/compare/v2.0.9...v2.0.10) - 2026-12-15
+
+- Fix `DecisionFilter` heading levels (`h2`/`h3` instead of `h3`/`h4`) so above-the-fold interactive tools no longer trigger `H1 → H3` heading-skip warnings.
+- Replace `>` with ` / ` in `ArticlePage` `data-template-format` metadata to avoid `body>sources` snippet leakage.
+- Expand homepage Recent Updates from 4 to 8 entries (configurable via `home.updates.limit`), deduplicate fallback trending links, add explicit `width`/`height` on the hero cover image, and add an optional `home.editorial` content + FAQ slot with `FAQPage` JSON-LD.
+- Support optional `overviewIntro`, `overviewSections`, and responsive `overviewTable` slots in `ListPage`, plus optional internal links in `FaqSection` items.
+- Add content-lint warnings in `scripts/check-content.ts` for empty `home.faq.items` and truncated or >160-character meta descriptions, backed by regression tests in `tests/seo-skeleton.test.ts`.
+
+修复 `DecisionFilter` 标题层级（改为 `h2`/`h3`），避免工具置顶首屏时触发 `H1 → H3` 跳级告警；将 `ArticlePage` 隐藏模板标记分隔符由 `>` 改为 ` / ` 以防搜索摘要泄漏 `body>sources`；首页 Recent Updates 默认扩展至 8 条（支持 `home.updates.limit`）、避免备用推荐与近期更新重复、补充 Hero 封面图显式宽高并新增可选 `home.editorial` 正文与 FAQ 区块（自动注入 `FAQPage` JSON-LD）；`ListPage` 新增可选 `overviewIntro`/`overviewSections`/`overviewTable` 槽位，`FaqSection` 支持答案内链；`scripts/check-content.ts` 新增空 `home.faq.items` 与截断/超长 `description` 校验提示，并补充回归测试。
+
 ## [2.0.9](https://github.com/HaydenGuo/GameWikiSoleTemplate/compare/v2.0.8...v2.0.9) - 2026-11-08
 
 - Finish the Deals page's initial loading state when its request fails, showing unavailable data and allowing a retry.
