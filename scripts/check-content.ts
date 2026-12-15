@@ -104,13 +104,23 @@ for (const file of files) {
   if (secondFm !== -1) {
     const frontmatter = lines.slice(1, secondFm).join('\n');
     try {
-      const data = parseYaml(frontmatter) as { template?: unknown; summary?: unknown; draft?: unknown; sources?: Array<{ url?: unknown }> } | null;
+      const data = parseYaml(frontmatter) as { template?: unknown; description?: unknown; summary?: unknown; draft?: unknown; sources?: Array<{ url?: unknown }> } | null;
       if (data?.template !== undefined && data.template !== 'default-article') {
         const templateLine = lines.findIndex((line, index) => index < secondFm && /^template\s*:/.test(line));
         error(file, templateLine === -1 ? 0 : templateLine, 'unsupported article template; use template: default-article');
       }
       summaryText = typeof data?.summary === 'string' ? data.summary : '';
       isDraft = data?.draft === true;
+      if (typeof data?.description === 'string') {
+        const desc = data.description.trim();
+        const descLine = lines.findIndex((line, index) => index < secondFm && /^description\s*:/.test(line));
+        const descLn = descLine === -1 ? 0 : descLine;
+        if (desc.endsWith('...') || desc.endsWith('…')) {
+          warn(file, descLn, 'meta description ends with ellipsis — rewrite as a complete sentence');
+        } else if (desc.length > 160) {
+          warn(file, descLn, `meta description is ${desc.length} chars (>160) — may truncate in SERP snippets`);
+        }
+      }
       if (!isDraft && !summaryText.trim()) {
         error(file, bodyStart, 'published article must provide summary; Quick Answer is a fixed page region');
       }
