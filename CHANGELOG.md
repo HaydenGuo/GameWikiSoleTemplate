@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.13](https://github.com/HaydenGuo/GameWikiSoleTemplate/compare/v2.0.12...v2.0.13) - 2026-12-15
+
+- Populate `src/locales/en.json` demo preview content for `home.editorial` (3 overview sections + 3 homepage FAQs), `overview.{guides,bosses,items}` (`overviewIntro`, `overviewSections`, `overviewTable`), and `/faq/` (`home.faq.items` with internal links).
+- Document the new locale properties in `docs/home.schema.json`.
+
+为模板演示站（`src/locales/en.json`）补充 `home.editorial` 首页正文与 FAQ、`overview.{guides,bosses,items}` 栏目导语/要点卡片/速查表，以及 `/faq/` 示例问答与站内链接，并在 `docs/home.schema.json` 中同步补充字段说明。
+
 ## [2.0.12](https://github.com/HaydenGuo/GameWikiSoleTemplate/compare/v2.0.11...v2.0.12) - 2026-12-15
 
 - Add built-HTML SEO gate script `scripts/check-seo-gates.ts` (`pnpm check-seo`) checking H1 uniqueness, heading hierarchy, leaked `body>sources` strings, `FAQPage` JSON-LD on `/faq/`, truncated descriptions, and missing `alt` attributes (while permitting `alt=""` on decorative images).
