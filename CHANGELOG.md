@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.0.11](https://github.com/HaydenGuo/GameWikiSoleTemplate/compare/v2.0.10...v2.0.11) - 2026-12-15
+
+- Isolate customizable per-site typography, radius, table, and verdict surface tokens into `src/styles/theme-tokens.css` (imported by `BaseLayout.astro`) while keeping `--brand` tokens in `src/styles/globals.css` for initializer compatibility.
+- Add native `.prose` heading/table surface styling, Answer-First `.seo-verdict-box` callout utility, system-font fallback, and `@media (max-width: 640px)` narrow-screen overflow protection for 390px viewports.
+- Add regression tests in `tests/theme-tokens.test.ts`.
+
+将可按站定制的字体、圆角、表格与结论框表面令牌抽离至 `src/styles/theme-tokens.css`（保留 `globals.css` 中供初始化器使用的 `--brand` 变量）；为长文排版、对比表、Answer-First `.seo-verdict-box`、系统字体兜底及 390px 窄屏防溢出补充原生样式，并新增回归测试。
+
 ## [2.0.10](https://github.com/HaydenGuo/GameWikiSoleTemplate/compare/v2.0.9...v2.0.10) - 2026-12-15
 
 - Fix `DecisionFilter` heading levels (`h2`/`h3` instead of `h3`/`h4`) so above-the-fold interactive tools no longer trigger `H1 → H3` heading-skip warnings.
