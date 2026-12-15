@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.0.12](https://github.com/HaydenGuo/GameWikiSoleTemplate/compare/v2.0.11...v2.0.12) - 2026-12-15
+
+- Add built-HTML SEO gate script `scripts/check-seo-gates.ts` (`pnpm check-seo`) checking H1 uniqueness, heading hierarchy, leaked `body>sources` strings, `FAQPage` JSON-LD on `/faq/`, truncated descriptions, and missing `alt` attributes (while permitting `alt=""` on decorative images).
+- Add generic GeFeiSites single-source export script `scripts/export-gefeisites.mjs` (`pnpm export:gefeisites` and `pnpm gefei:prepare`) preserving all JSON-LD blocks and merging `theme-tokens.css` without stripping `.prose` or mobile rules.
+- Document the GeFeiSites pre-publish workflow in `docs/gefeisites.md` and add unit tests in `tests/seo-gates.test.ts` and `tests/gefeisites-export.test.ts`.
+
+新增构建产物 SEO 门禁脚本 `scripts/check-seo-gates.ts`（`pnpm check-seo`），在发布前校验 H1 唯一性、标题层级、`body>sources` 脏串、`/faq/` 页 `FAQPage` JSON-LD、截断描述以及缺失 `alt` 属性（合法放行装饰图 `alt=""`）；新增通用 GeFeiSites 导出脚本 `scripts/export-gefeisites.mjs`（`pnpm export:gefeisites` 与 `pnpm gefei:prepare`），完整透传 JSON-LD 并安全合并 `theme-tokens.css` 而不裁剪 `.prose` 或窄屏样式；补充 `docs/gefeisites.md` 与对应单元测试。
+
 ## [2.0.11](https://github.com/HaydenGuo/GameWikiSoleTemplate/compare/v2.0.10...v2.0.11) - 2026-12-15
 
 - Isolate customizable per-site typography, radius, table, and verdict surface tokens into `src/styles/theme-tokens.css` (imported by `BaseLayout.astro`) while keeping `--brand` tokens in `src/styles/globals.css` for initializer compatibility.
