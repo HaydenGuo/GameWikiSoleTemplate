@@ -43,7 +43,7 @@ const ui = getUi(locale);
 const home = ui.home as any;
 const shared = ui.shared as unknown as Record<string, any>;
 
-const recent = await getRecentEntries(locale, 4);
+const recent = await getRecentEntries(locale, 8);
 const articleEntries = await getArticleIndex(locale);
 const articleCountsByCategory = new Map<string, number>();
 for (const entry of articleEntries) {
