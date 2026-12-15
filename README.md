@@ -24,7 +24,7 @@ pnpm install
 pnpm dev
 ```
 
-`pnpm dev` runs Astro's development server for layout and content work. Use `pnpm dev:vercel` to exercise root `api/` Functions alongside the pages without linking a Vercel project. Do not copy production secrets into the repository.
+`pnpm dev` runs Astro's development server for layout and content work. Use `pnpm dev:cf` (`wrangler pages dev dist`) to exercise `functions/api/` Pages Functions alongside the pages without linking a Vercel project. Do not copy production secrets into the repository.
 
 要用具体游戏配置替换演示内容，请运行：
 
@@ -32,7 +32,7 @@ pnpm dev
 pnpm apply-template
 ```
 
-GitHub → Vercel 部署说明见 [docs/deployment.md](docs/deployment.md)；模板初始化说明见 [docs/apply-template.md](docs/apply-template.md)；撰写文章前请阅读 [docs/content-format.md](docs/content-format.md)。仓库文档索引见 [docs/README.md](docs/README.md)。
+GitHub → Cloudflare Pages 部署说明见 [docs/deployment.md](docs/deployment.md)；模板初始化说明见 [docs/apply-template.md](docs/apply-template.md)；撰写文章前请阅读 [docs/content-format.md](docs/content-format.md)。仓库文档索引见 [docs/README.md](docs/README.md)。
 
 可按游戏气质选择四种全站标题字样式，见 [docs/art-typography.md](docs/art-typography.md)。
 
@@ -72,7 +72,7 @@ pnpm install
 pnpm dev
 ```
 
-Run `pnpm apply-template` to replace the demo site with a game's configuration. See [docs/deployment.md](docs/deployment.md) for GitHub → Vercel setup, [docs/apply-template.md](docs/apply-template.md) for the initializer, and [docs/content-format.md](docs/content-format.md) for article authoring. The documentation index is [docs/README.md](docs/README.md).
+Run `pnpm apply-template` to replace the demo site with a game's configuration. See [docs/deployment.md](docs/deployment.md) for GitHub → Cloudflare Pages setup, [docs/apply-template.md](docs/apply-template.md) for the initializer, and [docs/content-format.md](docs/content-format.md) for article authoring. The documentation index is [docs/README.md](docs/README.md).
 
 ## Contributing
 
