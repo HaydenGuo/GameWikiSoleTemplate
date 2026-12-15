@@ -261,8 +261,8 @@ type QuickLink = string | { label: string; href: string };
 // seven-day view rankings after hydration.
 const recentEntryIds = new Set(recent.map((entry) => entry.id));
 const nonRecentFallbackEntries = articleEntries.filter((entry) => !recentEntryIds.has(entry.id));
-const fallbackSourceEntries = nonRecentFallbackEntries.length > 0 ? nonRecentFallbackEntries : recent;
-const articleFallbackLinks: QuickLink[] = fallbackSourceEntries.slice(0, 2).flatMap((entry) => {
+const fallbackSourceEntries = [...nonRecentFallbackEntries, ...recent];
+const articleFallbackLinks: QuickLink[] = fallbackSourceEntries.slice(0, 3).flatMap((entry) => {
   const parsed = parseEntryId(entry.id);
   return parsed
     ? [{ label: entry.data.title, href: detailPath(parsed.category, parsed.slug, locale) }]
@@ -285,8 +285,9 @@ const recentImageByEntryId = new Map(recentImageCards.map((card, index) => [card
 const configuredPopularLinks: QuickLink[] = Array.isArray(popular.quickLinks) ? popular.quickLinks : [];
 const trendingLinks: QuickLink[] = articleFallbackLinks.length > 0 ? articleFallbackLinks : configuredPopularLinks;
 const popularCardFallbacks = ['/images/home/boss-card.svg', '/images/home/items-card.svg', '/images/home/reference-card.svg'];
+const popularImageKeys = new Set<string>();
 const popularCardImages = assignDistinctImages(
-  trendingLinks.slice(0, 2).map((link: QuickLink, index: number) => ({
+  trendingLinks.slice(0, 3).map((link: QuickLink, index: number) => ({
     label: trendingLabel(link),
     candidates: [
       ...(typeof link === 'string' ? [] : coversForHref(link.href)),
@@ -295,7 +296,7 @@ const popularCardImages = assignDistinctImages(
   })),
   [...allArticleCovers, ...genericHomeImages],
   'Trending cards',
-  recentAndTrendingImageKeys,
+  popularImageKeys,
 );
 function trendingHref(link: QuickLink): string | null {
   return typeof link === 'string' ? null : localizePath(link.href, locale);
@@ -522,9 +523,9 @@ const exploreModules = configuredExploreModules.map((module: any) =>
 
   {/* ───────────────────── Recent Updates + Trending ───────────────────── */}
   <section class="section border-t border-border">
-    <div class="grid gap-8 lg:grid-cols-3">
-      {/* Recent updates — 2/3 width on desktop. */}
-      <div class="lg:col-span-2">
+    <div class="space-y-12">
+      {/* Recent updates — full-width 4-column grid on desktop (2×4 for 8 cards). */}
+      <div>
         <div class="flex items-end justify-between gap-4 border-b border-border pb-3">
           <h2 class="home-section-title">{updates.title}</h2>
           <a
@@ -535,7 +536,7 @@ const exploreModules = configuredExploreModules.map((module: any) =>
             >{shared.browseAll}</a
           >
         </div>
-        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {
             recent.length === 0 ? (
               <p class="text-sm text-muted-foreground">{shared.noArticles}</p>
@@ -569,13 +570,17 @@ const exploreModules = configuredExploreModules.map((module: any) =>
         </div>
       </div>
 
-      {/* Trending — 1/3 width sidebar list. */}
+      {/* Popular — full-width 3-column row below Recent Updates. */}
       {trendingLinks.length > 0 && (
-        <aside>
-          <p class="text-sm font-semibold uppercase tracking-wider text-foreground">{popular.badge}</p>
-          <h2 class="mt-1 text-2xl font-bold">{popular.title}</h2>
-          <ul class="mt-4 space-y-2">
-            {trendingLinks.slice(0, 2).map((link: QuickLink, index: number) => {
+        <div class="border-t border-border pt-8">
+          <div class="flex items-end justify-between gap-4">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-nav">{popular.badge}</p>
+              <h2 class="mt-1 text-2xl font-bold">{popular.title}</h2>
+            </div>
+          </div>
+          <ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {trendingLinks.slice(0, 3).map((link: QuickLink, index: number) => {
               const href = trendingHref(link);
               const label = trendingLabel(link);
               return (
@@ -607,7 +612,7 @@ const exploreModules = configuredExploreModules.map((module: any) =>
               );
             })}
           </ul>
-        </aside>
+        </div>
       )}
     </div>
   </section>
