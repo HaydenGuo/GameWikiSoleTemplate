@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.0.10](https://github.com/HaydenGuo/GameWikiSoleTemplate/compare/v2.0.9...v2.0.10) - 2026-12-15
+
+- Fix `DecisionFilter` heading levels (`h2`/`h3` instead of `h3`/`h4`) so above-the-fold interactive tools no longer trigger `H1 → H3` heading-skip warnings.
+- Expand homepage Recent Updates from 4 to 8 entries for stronger internal linking and fresher homepage coverage.
+- Add a content-lint guard in `scripts/check-content.ts` that flags empty `home.faq.items` before shipping `/faq/`.
+
+修复 `DecisionFilter` 标题层级（改为 `h2`/`h3`），避免工具置顶首屏时触发 `H1 → H3` 跳级告警；将首页 Recent Updates 默认条数从 4 扩充至 8；在 `scripts/check-content.ts` 中新增空 `home.faq.items` 校验提示，避免空 `/faq/` 页直接上线。
+
 ## [2.0.9](https://github.com/HaydenGuo/GameWikiSoleTemplate/compare/v2.0.8...v2.0.9) - 2026-11-08
 
 - Finish the Deals page's initial loading state when its request fails, showing unavailable data and allowing a retry.
