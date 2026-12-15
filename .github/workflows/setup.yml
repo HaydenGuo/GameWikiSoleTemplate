@@ -2,7 +2,7 @@
 #
 # Run this ONCE from your fork's Actions tab ("Initialize GameWikiSoleTemplate" → Run workflow).
 # Safe-to-automate, non-interactive steps only:
-#   1. Create a Vercel .env.example with your domain + blank optional integrations
+#   1. Create a Cloudflare Pages .env.example with your domain + blank optional integrations
 #   2. Remove the project landing page (fork users don't need it)
 #   3. Optionally clear the demo game content (default: yes)
 #   4. Open a PR with the changes for you to review
@@ -10,7 +10,7 @@
 # What this does NOT do (run `pnpm apply-template` locally for these):
 #   game name / theme color / locales / homepage copy — see docs/apply-template.md.
 #
-# After merging: import the repository into Vercel (docs/deployment.md).
+# After merging: deploy to Cloudflare Pages or GeFeiSites (docs/deployment.md, docs/gefeisites.md).
 
 name: Initialize GameWikiSoleTemplate
 
@@ -37,7 +37,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - name: Create Vercel environment example
+      - name: Create Cloudflare Pages environment example
         env:
           RAW_SITE_URL: ${{ inputs.site_url }}
         run: |
@@ -46,7 +46,7 @@ jobs:
           raw = os.environ['RAW_SITE_URL'].strip().rstrip('/')
           url = 'https://' + re.sub(r'^https?://', '', raw)
           lines = [
-              '# Copy to .env.local for local Vercel development; set the same values in Vercel project settings.',
+              '# Copy to .dev.vars for local Cloudflare Pages dev; set the same values in Cloudflare Pages project settings.',
               f'SITE_URL={url}',
               'PUBLIC_POPULAR_ENABLED=false',
               'DATABASE_URL=',
@@ -116,7 +116,7 @@ jobs:
       # itself must prove the tree still builds before handing it to the
       # user. Catches file-list drift in the steps above, broken imports,
       # and schema violations; without this, a drift bug would only surface
-      # on the fork's first Vercel deployment.
+      # on the fork's first Cloudflare deployment.
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -138,14 +138,14 @@ jobs:
           if git diff --cached --quiet; then
             echo "Nothing to commit — template already initialized."
           else
-            git commit -m "chore(init): apply template defaults (Vercel env, remove landing)"
+            git commit -m "chore(init): apply template defaults (Cloudflare env, remove landing)"
           fi
           # The shallow checkout has no remote-tracking ref for the branch, so
           # --force-with-lease alone rejects idempotent re-runs ("stale info").
           git fetch origin chore/init-from-template || true
           git push --force-with-lease origin chore/init-from-template
           gh pr create --title "Initialize GameWikiSoleTemplate for your game" \
-            --body "Automated by the Initialize GameWikiSoleTemplate workflow. .env.example set to ${SITE_URL_INPUT} (optional integrations cleared); project landing page removed. Next: run pnpm apply-template locally for game name / theme / locales, then import the repository into Vercel (docs/deployment.md)." \
+            --body "Automated by the Initialize GameWikiSoleTemplate workflow. .env.example set to ${SITE_URL_INPUT} (optional integrations cleared); project landing page removed. Next: run pnpm apply-template locally for game name / theme / locales, then connect the repository to Cloudflare Pages or GeFeiSites (docs/deployment.md)." \
             || echo "PR already exists — leaving the existing one open."
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -44,7 +44,7 @@ function makeInput(overrides: Partial<SkinInput> = {}): SkinInput {
   return {
     gameName: 'Test Game',
     shortName: 'TG',
-    domain: 'testgame.vercel.app',
+    domain: 'testgame.pages.dev',
     tagline: 'Forge your knowledge',
     description: 'Complete Test Game wiki with guides, codes, and tier lists. Every page carries a verified date.',
     legalNotice: 'Fan-made, not affiliated with the developer.',
@@ -117,7 +117,7 @@ describe('single-game navigation profiles', () => {
 describe('rewriteEnvExample', () => {
   test('sets the selected site URL and keeps optional integrations disabled', () => {
     const example = rewriteEnvExample(makeInput());
-    expect(example).toContain('SITE_URL=https://testgame.vercel.app');
+    expect(example).toContain('SITE_URL=https://testgame.pages.dev');
     expect(example).toContain('PUBLIC_POPULAR_ENABLED=false');
     expect(example).toContain('DATABASE_URL=');
     expect(example).toContain('UPSTASH_REDIS_REST_URL=');
