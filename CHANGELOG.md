@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.14](https://github.com/HaydenGuo/GameWikiSoleTemplate/compare/v2.0.13...v2.0.14) - 2026-12-15
+
+- Replace the unbalanced 2/3 + 1/3 Recent Updates & Popular split on the homepage with a full-width 4-column Recent Updates grid (`lg:grid-cols-4`) above a balanced 3-card Popular row (`lg:grid-cols-3`).
+- Default `showOverlayTitle` in `ArticleCover.astro` to `false` so article cards no longer render duplicate centered text over cover artwork that already has a card title below.
+
+将首页 Recent Updates 与 Popular 的不对称左右分栏改为上下全宽布局：上方 4 列 Recent Updates 网格（8 篇正好 4×2 齐平），下方 3 列 Popular 横排卡片；同时将 `ArticleCover.astro` 默认 `showOverlayTitle` 设为 `false`，消除卡片封面图上重复叠加居中白字导致文字打架的问题。
+
 ## [2.0.13](https://github.com/HaydenGuo/GameWikiSoleTemplate/compare/v2.0.12...v2.0.13) - 2026-12-15
 
 - Populate `src/locales/en.json` demo preview content for `home.editorial` (3 overview sections + 3 homepage FAQs), `overview.{guides,bosses,items}` (`overviewIntro`, `overviewSections`, `overviewTable`), and `/faq/` (`home.faq.items` with internal links).

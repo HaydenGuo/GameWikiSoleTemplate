@@ -28,6 +28,14 @@ describe('SEO skeleton and content-lint guards', () => {
     expect(src).toContain('height="720"');
   });
 
+  it('renders Recent Updates as a 4-column grid and Popular as a full-width 3-column row without duplicate cover title overlays', () => {
+    const home = read('src/components/home/HomePage.astro');
+    expect(home).toContain('lg:grid-cols-4');
+    expect(home).toContain('<ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">');
+    const cover = read('src/components/article/ArticleCover.astro');
+    expect(cover).toContain('showOverlayTitle = false');
+  });
+
   it('supports optional category overview intro, sections, and summary table in ListPage', () => {
     const src = read('src/components/article/ListPage.astro');
     expect(src).toContain('overviewIntro');
