@@ -461,31 +461,29 @@
       ]
     },
     "explore": {
-      "title": "Explore",
-      "description": "Content modules",
+      "title": "A safe first Anvil Quest loop",
+      "description": "Three checkpoints help you preserve rare ingots while mastering early forging and boss runs.",
       "modules": [
         {
           "order": 1,
-          "name": "Getting started",
-          "description": "Step-by-step progression",
-          "href": "/guides",
+          "name": "Anvil Quest Progression Checkpoints",
+          "description": "Unlock your camp anvil, claim starter shards, and counter your first regional boss cleanly.",
+          "href": "/guides/",
           "displayType": "steps",
+          "layout": "feature",
           "image": "/images/home/guide-card.svg",
           "highlights": [
             {
-              "label": "Step 1",
-              "detail": "Finish the tutorial",
-              "badge": "5 min"
+              "label": "1",
+              "detail": "Unlock the camp forge first and upgrade one primary weapon instead of spreading early shards."
             },
             {
-              "label": "Step 2",
-              "detail": "Claim starter codes",
-              "badge": "1 min"
+              "label": "2",
+              "detail": "Redeem active milestone codes early for bonus ingots and extra stamina supplies."
             },
             {
-              "label": "Step 3",
-              "detail": "First boss run",
-              "badge": "15 min"
+              "label": "3",
+              "detail": "Match elemental resistance and weapon counters before challenging Emberfang or Frostbound Monarch."
             }
           ]
         }
