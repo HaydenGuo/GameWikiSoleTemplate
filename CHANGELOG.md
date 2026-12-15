@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.0.15](https://github.com/HaydenGuo/GameWikiSoleTemplate/compare/v2.0.14...v2.0.15) - 2026-12-15
+
+- Port the horizontal feature-card layout (`1fr / 1.4fr` image + numbered steps showcase with `rounded-2xl` surface) into `ExploreModules.astro` (`home-explore-card--single` / `layout: "feature"`), polish `StepByStep.astro` numbered pill sizing, and update demo `home.explore` copy in `src/locales/en.json`.
+
+将 `poe2-game.wiki` 效果出众的横版双栏特色卡片（左全高配图 + 右编号要点列表 + `rounded-2xl` 卡片质感）合入 `ExploreModules.astro`（单卡或 `layout: "feature"` 自动启用），优化 `StepByStep.astro` 编号圆徽章尺寸，并同步升级演示站 `home.explore` 文案。
+
 ## [2.0.14](https://github.com/HaydenGuo/GameWikiSoleTemplate/compare/v2.0.13...v2.0.14) - 2026-12-15
 
 - Replace the unbalanced 2/3 + 1/3 Recent Updates & Popular split on the homepage with a full-width 4-column Recent Updates grid (`lg:grid-cols-4`) above a balanced 3-card Popular row (`lg:grid-cols-3`).
