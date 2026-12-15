@@ -36,6 +36,13 @@ describe('SEO skeleton and content-lint guards', () => {
     expect(cover).toContain('showOverlayTitle = false');
   });
 
+  it('supports the horizontal feature card layout in ExploreModules', () => {
+    const explore = read('src/components/home/ExploreModules.astro');
+    expect(explore).toContain('home-explore-card--single');
+    expect(explore).toContain('grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);');
+    expect(explore).toContain('rounded-2xl');
+  });
+
   it('supports optional category overview intro, sections, and summary table in ListPage', () => {
     const src = read('src/components/article/ListPage.astro');
     expect(src).toContain('overviewIntro');

@@ -360,6 +360,14 @@
                     "items": {
                       "type": "object"
                     }
+                  },
+                  "layout": {
+                    "type": "string",
+                    "enum": [
+                      "default",
+                      "feature"
+                    ],
+                    "description": "Optional layout variant. Use \"feature\" for a horizontal split image + steps showcase card."
                   }
                 }
               }

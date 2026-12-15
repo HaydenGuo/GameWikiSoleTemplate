@@ -35,7 +35,8 @@ interface Props {
     name: string;
     description: string;
     href: string;
-    image?: string;
+    image?: string | import('astro').ImageMetadata;
+    layout?: 'default' | 'feature';
     displayType: string;
     // highlights 的字段结构由 displayType 决定(见各子组件 Props),
     // dispatcher 不假设具体字段。类型安全由各子组件内部的 Props
@@ -51,16 +52,30 @@ const viewAll = sharedStrings.viewAll ?? 'View all';
 
 <div class="home-explore-board grid gap-4 md:grid-cols-12 md:gap-5">
   {
-    modules.map((m, index) => (
+    modules.map((m, index) => {
+      const isFeature = modules.length === 1 || m.layout === 'feature';
+      return (
       <a
         href={localizePath(m.href, locale)}
         class:list={[
-          'home-explore-card group block overflow-hidden border border-border bg-card text-card-foreground transition-colors hover:border-nav focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nav focus-visible:ring-offset-2',
-          index === 0 ? (modules.length === 1 ? 'md:col-span-12' : 'md:col-span-7') : 'md:col-span-5',
+          'home-explore-card group block overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-sm transition-all hover:border-nav hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nav focus-visible:ring-offset-2',
+          isFeature ? 'md:col-span-12 home-explore-card--single' : index === 0 ? 'md:col-span-7' : 'md:col-span-5',
         ]}
-        style={index === 0 && modules.length > 1 ? `grid-row: span ${modules.length - 1} / span ${modules.length - 1}` : undefined}
+        style={index === 0 && modules.length > 1 && !isFeature ? `grid-row: span ${modules.length - 1} / span ${modules.length - 1}` : undefined}
       >
-        {m.image && <img src={m.image} alt={m.name} class:list={['w-full object-cover transition-transform duration-500 group-hover:scale-[1.025] motion-reduce:transition-none', index === 0 ? 'aspect-[16/8]' : 'aspect-[16/7]']} loading="lazy" />}
+        {m.image && (
+          <img
+            src={typeof m.image === 'string' ? m.image : m.image.src}
+            alt={m.name}
+            width="800"
+            height="450"
+            class:list={[
+              'w-full object-cover transition-transform duration-500 group-hover:scale-[1.025] motion-reduce:transition-none',
+              index === 0 ? 'aspect-[16/8]' : 'aspect-[16/7]',
+            ]}
+            loading="lazy"
+          />
+        )}
         <div class:list={['home-explore-copy', index === 0 ? 'p-5 md:p-7' : 'p-4 md:p-5']}>
         <p class="home-section-kicker">{String(m.order).padStart(2, '0')}</p>
         <h3 class:list={['mt-1 font-bold leading-snug tracking-tight', index === 0 ? 'text-2xl md:text-3xl' : 'text-lg']}>{m.name}</h3>
@@ -84,6 +99,29 @@ const viewAll = sharedStrings.viewAll ?? 'View all';
         </p>
         </div>
       </a>
-    ))
+      );
+    })
   }
 </div>
+
+<style>
+  .home-explore-card--single > img {
+    max-height: 15rem;
+  }
+
+  @media (min-width: 768px) {
+    .home-explore-card--single {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      align-items: stretch;
+    }
+
+    .home-explore-card--single > img {
+      height: 100%;
+      max-height: 25rem;
+      aspect-ratio: auto;
+      border-bottom: 0;
+      border-right: 1px solid hsl(var(--border));
+    }
+  }
+</style>
