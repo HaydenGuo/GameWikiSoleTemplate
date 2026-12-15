@@ -252,6 +252,25 @@ for (const file of files) {
   }
 }
 
+// 8. Default-locale FAQ must not be empty (prevents thin/empty /faq/ pages
+// from shipping instead of silently noindexing a business page).
+const defaultLocaleJsonPath = path.resolve(ROOT, `src/locales/${DEFAULT_LOCALE}.json`);
+if (fs.existsSync(defaultLocaleJsonPath)) {
+  try {
+    const localeJson = JSON.parse(fs.readFileSync(defaultLocaleJsonPath, 'utf8'));
+    const faqItems = localeJson?.home?.faq?.items;
+    if (!Array.isArray(faqItems) || faqItems.length === 0) {
+      warn(
+        defaultLocaleJsonPath,
+        0,
+        'home.faq.items is empty — populate FAQ entries before publishing /faq/ instead of shipping a thin page',
+      );
+    }
+  } catch {
+    // JSON syntax errors are caught by check-i18n.
+  }
+}
+
 console.log(
   errorCount === 0
     ? `\n✅ Content lint clean.`
