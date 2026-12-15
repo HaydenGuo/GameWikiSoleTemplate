@@ -1,8 +1,8 @@
 {
   "name": "gamewiki-sole-template",
-  "version": "2.0.15",
+  "version": "2.1.0",
   "type": "module",
-  "description": "Open-source game wiki site template. Astro + Vercel. Static-first, fast, beginner-friendly.",
+  "description": "Open-source game wiki site template. Astro + Cloudflare Pages / GeFeiSites. Static-first, fast, beginner-friendly.",
   "license": "MIT",
   "homepage": "https://github.com/HaydenGuo/GameWikiSoleTemplate",
   "repository": {
@@ -14,7 +14,8 @@
   },
   "keywords": [
     "astro",
-    "vercel",
+    "cloudflare",
+    "cloudflare-pages",
     "game-wiki",
     "wiki-template",
     "seo",
@@ -33,7 +34,7 @@
   "scripts": {
     "preinstall": "node scripts/check-package-manager.mjs",
     "dev": "astro dev",
-    "dev:vercel": "vercel dev --local",
+    "dev:cf": "npx wrangler pages dev dist",
     "prebuild": "tsx scripts/generate-popular-slug-manifest.ts",
     "build": "astro build",
     "postbuild": "pagefind --site dist",
@@ -94,7 +95,6 @@
     "tailwindcss": "^3.4.17",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2",
-    "vercel": "^64.5.0",
     "vitest": "^4.1.10",
     "yaml": "^2.9.0"
   },
